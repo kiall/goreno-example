@@ -1,0 +1,5 @@
+---
+fixes:
+  - |
+    Fixed a crash when running ``todo list`` with a corrupted or empty
+    ``todos.json`` file. The store now gracefully handles malformed data.
