@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"strconv"
 )
 
 func main() {
@@ -23,6 +24,21 @@ func main() {
 		fmt.Println("Added.")
 	case "list":
 		store.List()
+	case "done":
+		if len(os.Args) < 3 {
+			fmt.Fprintln(os.Stderr, "usage: todo done <number>")
+			os.Exit(1)
+		}
+		n, err := strconv.Atoi(os.Args[2])
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "invalid number")
+			os.Exit(1)
+		}
+		if err := store.Done(n); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		fmt.Println("Marked as done.")
 	default:
 		printUsage()
 		os.Exit(1)
@@ -30,5 +46,5 @@ func main() {
 }
 
 func printUsage() {
-	fmt.Fprintln(os.Stderr, "usage: todo <add|list> [args]")
+	fmt.Fprintln(os.Stderr, "usage: todo <add|list|done> [args]")
 }

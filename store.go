@@ -9,6 +9,7 @@ import (
 // Item represents a single todo entry.
 type Item struct {
 	Text string `json:"text"`
+	Done bool   `json:"done"`
 }
 
 // Store persists todo items to a JSON file.
@@ -28,6 +29,17 @@ func (s *Store) Add(text string) {
 	s.save(items)
 }
 
+// Done marks the item at position n (1-based) as completed.
+func (s *Store) Done(n int) error {
+	items := s.load()
+	if n < 1 || n > len(items) {
+		return fmt.Errorf("no item %d", n)
+	}
+	items[n-1].Done = true
+	s.save(items)
+	return nil
+}
+
 // List prints all items to stdout.
 func (s *Store) List() {
 	items := s.load()
@@ -36,7 +48,11 @@ func (s *Store) List() {
 		return
 	}
 	for i, it := range items {
-		fmt.Printf("%d. %s\n", i+1, it.Text)
+		mark := " "
+		if it.Done {
+			mark = "x"
+		}
+		fmt.Printf("[%s] %d. %s\n", mark, i+1, it.Text)
 	}
 }
 

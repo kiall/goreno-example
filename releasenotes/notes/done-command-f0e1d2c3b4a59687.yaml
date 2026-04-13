@@ -1,0 +1,8 @@
+---
+features:
+  - |
+    ``done`` command marks a todo item as completed by its number
+    (e.g. ``todo done 3``).
+  - |
+    Items now display a ``[x]`` or ``[ ]`` completion indicator in
+    ``todo list`` output.
