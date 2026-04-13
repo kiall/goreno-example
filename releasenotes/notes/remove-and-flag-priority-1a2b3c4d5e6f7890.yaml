@@ -1,0 +1,14 @@
+---
+features:
+  - |
+    ``remove`` command deletes a todo item by its number
+    (e.g. ``todo remove 2``).
+upgrade:
+  - |
+    The positional priority argument to ``add`` has been replaced with a
+    ``--priority`` flag. Old usage ``todo add "text" 3`` must be changed
+    to ``todo add "text" --priority 3``.
+deprecations:
+  - |
+    Passing priority as a positional argument to ``add`` is no longer
+    supported. Use the ``--priority`` flag instead.

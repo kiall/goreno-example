@@ -42,6 +42,17 @@ func (s *Store) Done(n int) error {
 	return nil
 }
 
+// Remove deletes the item at position n (1-based).
+func (s *Store) Remove(n int) error {
+	items := s.load()
+	if n < 1 || n > len(items) {
+		return fmt.Errorf("no item %d", n)
+	}
+	items = append(items[:n-1], items[n:]...)
+	s.save(items)
+	return nil
+}
+
 // List prints all items to stdout, sorted by priority (highest first).
 func (s *Store) List() {
 	items := s.load()
