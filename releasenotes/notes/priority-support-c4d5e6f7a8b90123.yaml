@@ -1,0 +1,7 @@
+---
+features:
+  - |
+    Items now support a numeric priority. Pass it as the second argument
+    to ``add`` (e.g. ``todo add "Urgent task" 3``).
+  - |
+    ``list`` output is sorted by priority (highest first).

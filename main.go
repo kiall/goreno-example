@@ -17,10 +17,14 @@ func main() {
 	switch os.Args[1] {
 	case "add":
 		if len(os.Args) < 3 {
-			fmt.Fprintln(os.Stderr, "usage: todo add <text>")
+			fmt.Fprintln(os.Stderr, "usage: todo add <text> [priority]")
 			os.Exit(1)
 		}
-		store.Add(os.Args[2])
+		pri := 0
+		if len(os.Args) >= 4 {
+			pri, _ = strconv.Atoi(os.Args[3])
+		}
+		store.Add(os.Args[2], pri)
 		fmt.Println("Added.")
 	case "list":
 		store.List()

@@ -4,12 +4,14 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"sort"
 )
 
 // Item represents a single todo entry.
 type Item struct {
-	Text string `json:"text"`
-	Done bool   `json:"done"`
+	Text     string `json:"text"`
+	Done     bool   `json:"done"`
+	Priority int    `json:"priority"`
 }
 
 // Store persists todo items to a JSON file.
@@ -22,10 +24,10 @@ func NewStore(path string) *Store {
 	return &Store{path: path}
 }
 
-// Add appends a new item.
-func (s *Store) Add(text string) {
+// Add appends a new item with the given priority (0 = normal).
+func (s *Store) Add(text string, priority int) {
 	items := s.load()
-	items = append(items, Item{Text: text})
+	items = append(items, Item{Text: text, Priority: priority})
 	s.save(items)
 }
 
@@ -40,19 +42,28 @@ func (s *Store) Done(n int) error {
 	return nil
 }
 
-// List prints all items to stdout.
+// List prints all items to stdout, sorted by priority (highest first).
 func (s *Store) List() {
 	items := s.load()
 	if len(items) == 0 {
 		fmt.Println("No todos yet.")
 		return
 	}
+
+	sort.Slice(items, func(i, j int) bool {
+		return items[i].Priority > items[j].Priority
+	})
+
 	for i, it := range items {
 		mark := " "
 		if it.Done {
 			mark = "x"
 		}
-		fmt.Printf("[%s] %d. %s\n", mark, i+1, it.Text)
+		pri := ""
+		if it.Priority > 0 {
+			pri = fmt.Sprintf(" (priority: %d)", it.Priority)
+		}
+		fmt.Printf("[%s] %d. %s%s\n", mark, i+1, it.Text, pri)
 	}
 }
 
