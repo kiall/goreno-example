@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"sort"
+	"strings"
 )
 
 // Item represents a single todo entry.
@@ -51,6 +52,26 @@ func (s *Store) Remove(n int) error {
 	items = append(items[:n-1], items[n:]...)
 	s.save(items)
 	return nil
+}
+
+// Search prints items containing the query string (case-insensitive).
+func (s *Store) Search(query string) {
+	items := s.load()
+	q := strings.ToLower(query)
+	found := 0
+	for i, it := range items {
+		if strings.Contains(strings.ToLower(it.Text), q) {
+			mark := " "
+			if it.Done {
+				mark = "x"
+			}
+			fmt.Printf("[%s] %d. %s\n", mark, i+1, it.Text)
+			found++
+		}
+	}
+	if found == 0 {
+		fmt.Printf("No items matching %q.\n", query)
+	}
 }
 
 // List prints all items to stdout, sorted by priority (highest first).

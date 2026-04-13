@@ -1,0 +1,5 @@
+---
+features:
+  - |
+    ``search`` command finds todo items matching a query string
+    (case-insensitive). Usage: ``todo search "groceries"``.

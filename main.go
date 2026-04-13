@@ -55,6 +55,12 @@ func main() {
 			os.Exit(1)
 		}
 		fmt.Println("Removed.")
+	case "search":
+		if len(os.Args) < 3 {
+			fmt.Fprintln(os.Stderr, "usage: todo search <query>")
+			os.Exit(1)
+		}
+		store.Search(os.Args[2])
 	default:
 		printUsage()
 		os.Exit(1)
@@ -74,5 +80,5 @@ func parseAdd(args []string) (string, int) {
 }
 
 func printUsage() {
-	fmt.Fprintln(os.Stderr, "usage: todo <add|list|done|remove> [args]")
+	fmt.Fprintln(os.Stderr, "usage: todo <add|list|done|remove|search> [args]")
 }
