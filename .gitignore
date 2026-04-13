@@ -1,0 +1,9 @@
+# Binaries
+todo
+*.exe
+
+# goreno cache
+releasenotes/reno.cache
+
+# Data file
+todos.json
