@@ -1,0 +1,11 @@
+---
+prelude: >
+  First release of the todo CLI — a minimal command-line task manager
+  used to demonstrate goreno release notes.
+features:
+  - |
+    ``add`` command to create new todo items.
+  - |
+    ``list`` command to display all todo items.
+  - |
+    Todos are persisted to a local JSON file (``todos.json``).
